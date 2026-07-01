@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1A1A1A;
+  --foreground: #FFFFFF;
+  --muted: #2A2A2A;
+  --muted-foreground: #CCCCCC;
+  --accent: #FF6500;
+  --accent-foreground: #FFFFFF;
+  --border: #333333;
+  --card: #222222;
+  
+  --color-orange: #FF6500;
+  --color-orange-light: #FF7A1F;
+  --color-black: #1A1A1A;
+  --color-white: #FFFFFF;
+  --color-cream: #FAF8F4;
+  --color-gray: #666660;
+
+  --font-display: var(--font-fraunces), serif;
+  --font-body: var(--font-inter), sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--accent);
+  
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Section 6 - Hero Styles */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 26, 26, 0.35) 0%, rgba(26, 26, 26, 0.6) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--color-white);
+  padding: 0 24px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  max-width: 900px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  color: var(--color-cream);
+  margin-top: 16px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.btn-cta {
+  margin-top: 32px;
+  background: var(--color-orange);
+  color: var(--color-white);
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: background 0.25s ease;
+  display: inline-block;
+}
+
+.btn-cta:hover {
+  background: var(--color-orange-light);
 }
